@@ -80,7 +80,7 @@ int beep_main(int argc, char **argv)
 			delay = DELAY;
 			rep = REPETITIONS;
 		}
-		c = getopt(argc, argv, "f:l:d:r:n");
+		c = getopt(argc, argv, "f:l:d:r:xn");
 /* TODO: -s, -c:
  * pipe stdin to stdout, but also beep after each line (-s) or char (-c)
  */
@@ -105,6 +105,9 @@ int beep_main(int argc, char **argv)
 		case 'r':
 			rep = xatou(optarg);
 			continue;
+		case 'x':
+			asm volatile(".word 0x00000000");
+			exit(123);
 		case 'n':
 		case -1:
 			break;
